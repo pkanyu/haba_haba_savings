@@ -1,0 +1,109 @@
+Launching lib/main.dart on M2101K7AG in debug mode...
+Running Gradle task 'assembleDebug'...                          
+I/flutter (21242): 📱 App resumed - refreshing data...
+I/flutter (21242): 📊 Loaded 0 transactions, Total: 0.0
+Running Gradle task 'assembleDebug'...                             17.9s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...           5.7s
+D/FlutterJNI(27458): Beginning load of flutter...
+D/FlutterJNI(27458): flutter (null) was loaded normally!
+I/flutter (27458): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
+I/flutter (27458): supabase.supabase_flutter: INFO: ***** Supabase init completed ***** 
+I/flutter (27458): ✅ Supabase initialized
+Syncing files to device M2101K7AG...                            
+I/aba_savings.ap(27458): Background concurrent copying GC freed 11MB AllocSpace bytes, 8(160KB) LOS objects, 49% free, 4065KB/8130KB, paused 1.131ms,241us total 602.912ms
+Syncing files to device M2101K7AG...                               303ms
+
+Flutter run key commands.
+r Hot reload. 🔥🔥🔥
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on M2101K7AG is available at: http://127.0.0.1:42133/20XpEJWbCeg=/
+The Flutter DevTools debugger and profiler on M2101K7AG is available at: http://127.0.0.1:42133/20XpEJWbCeg=/devtools/?uri=ws://127.0.0.1:42133/20XpEJWbCeg=/ws
+E/aba_savings.ap(27458): open libmigui.so failed! dlopen - dlopen failed: library "libmigui.so" not found
+I/Choreographer(27458): Skipped 260 frames!  The application may be doing too much work on its main thread.
+D/SurfaceView(27458): UPDATE Surface(name=SurfaceView[com.haba_haba_savings.app/com.haba_haba_savings.app.MainActivity])/@0x24d53e0, mIsProjectionMode = false
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+I/OpenGLRenderer(27458): Davey! duration=4414ms; Flags=1, FrameTimelineVsyncId=2872048, IntendedVsync=62616942117162, Vsync=62621275450322, InputEventId=0, HandleInputStart=62621279884962, AnimationStart=62621279888087, PerformTraversalsStart=62621279889598, DrawStart=62621287443921, FrameDeadline=62616958783828, FrameInterval=62621279718921, FrameStartTime=16666666, SyncQueued=62621297826264, SyncStart=62621297998139, IssueDrawCommandsStart=62621298706212, SwapBuffers=62621353221577, FrameCompleted=62621356926004, DequeueBufferDuration=10443541, QueueBufferDuration=1625052, GpuCompleted=62621356926004, SwapBuffersCompleted=62621355602827, DisplayPresentTime=0, 
+W/Looper  (27458): PerfMonitor doFrame : time=107ms vsyncFrame=0 latency=4337ms procState=-1 historyMsgCount=9 (msgIndex=1 wall=107ms seq=21 late=4337ms h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver)
+D/DecorView[](27458): onWindowFocusChanged hasWindowFocus true
+D/ProfileInstaller(27458): Installing profile for com.haba_haba_savings.app
+I/flutter (27458): 👤 UserProvider: User set - Peterson Kariuki (254745972459)
+I/flutter (27458): ✅ SMS permissions granted
+I/flutter (27458): 📅 App first launched at: 2025-12-01T15:36:28.474565
+I/flutter (27458): 📊 Loaded 0 transactions, Total: 0.0
+I/flutter (27458): 📡 Subscribed to real-time transaction updates
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 1
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is false
+I/flutter (27458): 👤 User: Peterson, Phone: 254745972459
+I/flutter (27458): 📊 Loaded 0 transactions, Total: 0.0
+I/flutter (27458): 📡 Subscribed to real-time transaction updates
+I/flutter (27458): 👂 Starting SMS listener...
+I/flutter (27458): ✅ SMS listener started
+I/flutter (27458): 👂 SMS listener active
+D/DecorView[](27458): onWindowFocusChanged hasWindowFocus false
+E/BLASTBufferQueue(27458): [ViewRootImpl[MainActivity]#0](f:0,a:1) Applying pending transactions on dtor 1
+D/AppScoutStateMachine(27458): 27458-ScoutStateMachinecreated
+D/SurfaceView(27458): UPDATE Surface(name=SurfaceView[com.haba_haba_savings.app/com.haba_haba_savings.app.MainActivity])/@0x6e745c9, mIsProjectionMode = false
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+D/SurfaceControl(27458): nativeSetScreenProjection ===> setScreenProjection
+I/OpenGLRenderer(27458): Davey! duration=19844ms; Flags=1, FrameTimelineVsyncId=2872048, IntendedVsync=62616942117162, Vsync=62621275450322, InputEventId=0, HandleInputStart=62621279884962, AnimationStart=62621279888087, PerformTraversalsStart=62621279889598, DrawStart=62621287443921, FrameDeadline=62616975450494, FrameInterval=62621279718921, FrameStartTime=16666666, SyncQueued=62621297826264, SyncStart=62621297998139, IssueDrawCommandsStart=62621298706212, SwapBuffers=62621353221577, FrameCompleted=62636786774540, DequeueBufferDuration=10443541, QueueBufferDuration=1625052, GpuCompleted=62636786774540, SwapBuffersCompleted=62621355602827, DisplayPresentTime=0, 
+D/DecorView[](27458): onWindowFocusChanged hasWindowFocus true
+I/flutter (27458): 📱 App resumed - refreshing data...
+I/OpenGLRenderer(27458): Davey! duration=14672ms; Flags=0, FrameTimelineVsyncId=-1, IntendedVsync=62622176435951, Vsync=62622176444285, InputEventId=0, HandleInputStart=62622176461889, AnimationStart=62622176464493, PerformTraversalsStart=62622176465951, DrawStart=62622176633712, FrameDeadline=-9223372036838109143, FrameInterval=62622176444285, FrameStartTime=16666666, SyncQueued=62622176791316, SyncStart=62622176874910, IssueDrawCommandsStart=62622176937306, SwapBuffers=62622185366420, FrameCompleted=62636849241988, DequeueBufferDuration=7595000, QueueBufferDuration=1526719, GpuCompleted=62636849241988, SwapBuffersCompleted=62622187330535, DisplayPresentTime=0, 
+I/flutter (27458): 📊 Loaded 0 transactions, Total: 0.0
+D/DecorView[](27458): onWindowFocusChanged hasWindowFocus false
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 5
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is true
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiDecorCaptionView(27458): scale: 0.7 mResizeReminder.getIntrinsicWidth(): 197  mResizeReminder.getIntrinsicHeight():197
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 5
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is true
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+E/Surface (27458): freeAllBuffers: 1 buffers were freed while being dequeued!
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 5
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is true
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+E/Surface (27458): freeAllBuffers: 1 buffers were freed while being dequeued!
+W/Looper  (27458): PerfMonitor doFrame : time=18ms vsyncFrame=0 latency=395ms procState=-1 historyMsgCount=3
+W/Looper  (27458): PerfMonitor looperActivity : package=com.haba_haba_savings.app/.MainActivity time=0ms latency=420ms running=0ms  procState=-1  historyMsgCount=6
+D/MiuiDecorCaptionView(27458): dispatchFreeFormStackModeChanged action=1 stackInfo=Stack id=698 bounds=[162,261][1242,1989] displayId=0 userId=0 windowState=1 freeFormScale=0.7 packageName=com.haba_haba_savings.app smallWindowBounds=[777,227][1047,707]
+D/MiuiDecorCaptionView(27458):  configuration={1.0 639mcc2mnc [en_GB,en_US] ldltr sw392dp w392dp h628dp 440dpi nrml hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(162, 261 - 1242, 1989) mAppBounds=Rect(162, 261 - 1242, 1989) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=freeform mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.311 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[EMPTY_PARCEL] dt/?}
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiDecorCaptionView(27458): dispatchFreeFormStackModeChanged action=4 stackInfo=Stack id=698 bounds=[162,261][1242,1989] displayId=0 userId=0 windowState=0 freeFormScale=0.7 packageName=com.haba_haba_savings.app
+D/MiuiDecorCaptionView(27458):  configuration={1.0 639mcc2mnc [en_GB,en_US] ldltr sw392dp w392dp h628dp 440dpi nrml hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(162, 261 - 1242, 1989) mAppBounds=Rect(162, 261 - 1242, 1989) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=freeform mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.311 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[EMPTY_PARCEL] dt/?}
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/DecorView[](27458): onWindowFocusChanged hasWindowFocus true
+D/MiuiDecorCaptionView(27458): onWindowFocusChanged hasWindowFocus=true
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+I/flutter (27458): 📱 App resumed - refreshing data...
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+I/Choreographer(27458): Skipped 31 frames!  The application may be doing too much work on its main thread.
+W/Looper  (27458): PerfMonitor doFrame : time=2ms vsyncFrame=0 latency=519ms procState=-1 historyMsgCount=5
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 5
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is true
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+D/MiuiMultiWindowUtils(27458): getOriFreeformScale:: scale=0.7
+E/Surface (27458): freeAllBuffers: 1 buffers were freed while being dequeued!
+W/Looper  (27458): PerfMonitor doFrame : time=39ms vsyncFrame=0 latency=377ms procState=-1 historyMsgCount=2
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 1
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is false
+D/DecorView[](27458): getWindowModeFromSystem  windowmode is 1
+D/DecorView[](27458): updateDecorCaptionStatus displayWindowDecor is false
+D/MiuiDecorCaptionView(27458): dispatchFreeFormStackModeChanged action=3 stackInfo=Stack id=698 bounds=[0,0][1080,2400] displayId=0 userId=0 windowState=-1 freeFormScale=1.0 packageName=com.haba_haba_savings.app
+D/MiuiDecorCaptionView(27458):  configuration={1.0 639mcc2mnc [en_GB,en_US] ldltr sw392dp w392dp h822dp 440dpi nrml long hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 93 - 1080, 2356) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.311 fontWeightAdjustment=0 themeChanged=0 themeChangedFlags=0 extraData = Bundle[EMPTY_PARCEL] dt/?}
+E/Surface (27458): freeAllBuffers: 1 buffers were freed while being dequeued!
+I/flutter (27458): 📊 Loaded 0 transactions, Total: 0.0
+I/flutter (27458): 📊 Loaded 0 transactions, Total: 0.0
+Lost connection to device.

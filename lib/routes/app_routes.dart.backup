@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import '../presentation/main_dashboard/main_dashboard.dart';
+import '../presentation/analytics_dashboard/analytics_dashboard.dart';
+import '../presentation/withdrawal_flow/withdrawal_flow.dart';
+import '../presentation/splash_screen/splash_screen.dart';
+import '../presentation/insights_dashboard/insights_dashboard.dart';
+import '../presentation/transaction_details/transaction_details.dart';
+import '../presentation/test_screen.dart';
+
+class AppRoutes {
+  // Route names
+  static const String initial = '/test-screen';
+  static const String testScreen = '/test-screen';
+  static const String splashScreen = '/splash-screen';
+  static const String mainDashboard = '/main-dashboard';
+  static const String analyticsDashboard = '/analytics-dashboard';
+  static const String withdrawalFlow = '/withdrawal-flow';
+  static const String insightsDashboard = '/insights-dashboard';
+  static const String transactionDetails = '/transaction-details';
+
+  static Map<String, WidgetBuilder> routes = {
+    testScreen: (context) => const TestScreen(),
+    splashScreen: (context) => const SplashScreen(),
+    mainDashboard: (context) => const MainDashboard(),
+    analyticsDashboard: (context) => const AnalyticsDashboard(),
+    withdrawalFlow: (context) => const WithdrawalFlow(),
+    insightsDashboard: (context) => const InsightsDashboard(),
+    transactionDetails: (context) => const TransactionDetails(),
+  };
+}

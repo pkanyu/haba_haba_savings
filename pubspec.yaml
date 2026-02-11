@@ -1,0 +1,57 @@
+name: haba_haba_savings
+description: AI-Powered M-Pesa Micro-Roundup Savings App
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.2.5
+  flutter_local_notifications: ^17.0.0
+  
+  # Core UI and responsive design
+  sizer: ^2.0.15
+  flutter_svg: ^2.0.9
+  google_fonts: ^6.1.0
+  shared_preferences: ^2.2.2
+  
+  # Existing dependencies
+  cached_network_image: ^3.3.1
+  connectivity_plus: ^6.1.4
+  fluttertoast: ^8.2.4
+  fl_chart: ^0.65.0
+  universal_html: ^2.2.4
+  web: ^1.1.1
+  
+  # Backend Integration
+  supabase_flutter: ^2.8.0
+  http: ^1.2.2
+  provider: ^6.1.2
+  
+  # Paystack Payments
+  flutter_paystack_plus: ^1.0.7
+  
+  # SMS Integration
+  telephony_fix: ^0.2.1 
+  permission_handler: ^11.3.1
+  
+  # Background Processing - USE GIT VERSION
+  workmanager:
+    git:
+      url: https://github.com/fluttercommunity/flutter_workmanager.git
+      path: workmanager
+      ref: main
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/images/

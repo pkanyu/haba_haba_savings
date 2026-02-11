@@ -1,0 +1,265 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:sizer/sizer.dart';
+
+import '../../core/app_export.dart';
+import '../../theme/app_theme.dart';
+import './widgets/animated_logo_widget.dart';
+import './widgets/gradient_background_widget.dart';
+import './widgets/loading_indicator_widget.dart';
+
+/// Splash screen providing branded app launch experience while initializing core services
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  double _loadingProgress = 0.0;
+  String _statusText = 'Initializing...';
+  bool _isInitialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeApp();
+  }
+
+  /// Initialize core app services and determine navigation path
+  Future<void> _initializeApp() async {
+    try {
+      // Set system UI overlay style for branded experience
+      SystemChrome.setSystemUIOverlayStyle(
+        SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          systemNavigationBarColor: AppTheme.primary,
+          systemNavigationBarIconBrightness: Brightness.light,
+        ),
+      );
+
+      // Step 1: Check demo/live mode preference
+      await _updateProgress(0.2, 'Checking preferences...');
+      await _checkModePreference();
+
+      // Step 2: Load user phone number
+      await _updateProgress(0.4, 'Loading user data...');
+      await _loadUserData();
+
+      // Step 3: Fetch cached transaction data
+      await _updateProgress(0.6, 'Syncing transactions...');
+      await _fetchCachedData();
+
+      // Step 4: Prepare Supabase connection
+      await _updateProgress(0.8, 'Connecting to services...');
+      await _prepareSupabaseConnection();
+
+      // Step 5: Complete initialization
+      await _updateProgress(1.0, 'Ready to go!');
+      await Future.delayed(const Duration(milliseconds: 500));
+
+      setState(() {
+        _isInitialized = true;
+      });
+
+      // Navigate based on user status
+      await Future.delayed(const Duration(milliseconds: 800));
+      _navigateToNextScreen();
+    } catch (error) {
+      // Handle initialization errors gracefully
+      await _handleInitializationError(error);
+    }
+  }
+
+  /// Update loading progress with status text
+  Future<void> _updateProgress(double progress, String status) async {
+    setState(() {
+      _loadingProgress = progress;
+      _statusText = status;
+    });
+
+    // Simulate realistic loading time
+    await Future.delayed(
+        Duration(milliseconds: 300 + (progress * 200).round()));
+  }
+
+  /// Check demo/live mode preference from local storage
+  Future<void> _checkModePreference() async {
+    // Simulate checking shared preferences
+    await Future.delayed(const Duration(milliseconds: 200));
+
+    // Mock preference check - in real app would use SharedPreferences
+    final isDemoMode = true; // Default to demo mode for new users
+
+    if (isDemoMode) {
+      setState(() {
+        _statusText = 'Demo mode enabled';
+      });
+    }
+  }
+
+  /// Load user phone number and basic profile data
+  Future<void> _loadUserData() async {
+    // Simulate loading user data
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    // Mock user data loading - in real app would check for existing user
+    final hasUserData = false; // New user for demo
+
+    if (!hasUserData) {
+      setState(() {
+        _statusText = 'New user detected';
+      });
+    }
+  }
+
+  /// Fetch cached transaction data for offline support
+  Future<void> _fetchCachedData() async {
+    // Simulate fetching cached transactions
+    await Future.delayed(const Duration(milliseconds: 400));
+
+    // Mock data fetching - in real app would load from local database
+    setState(() {
+      _statusText = 'Loading saved data...';
+    });
+  }
+
+  /// Prepare Supabase connection for real-time updates
+  Future<void> _prepareSupabaseConnection() async {
+    // Simulate Supabase initialization
+    await Future.delayed(const Duration(milliseconds: 300));
+
+    // Mock connection setup - in real app would initialize Supabase client
+    setState(() {
+      _statusText = 'Establishing connection...';
+    });
+  }
+
+  /// Handle initialization errors with retry option
+  Future<void> _handleInitializationError(dynamic error) async {
+    setState(() {
+      _statusText = 'Connection failed';
+      _loadingProgress = 0.0;
+    });
+
+    // Show retry option after 5 seconds
+    await Future.delayed(const Duration(seconds: 5));
+
+    if (mounted) {
+      _showRetryDialog();
+    }
+  }
+
+  /// Show retry dialog for failed initialization
+  void _showRetryDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(
+          'Connection Error',
+          style: AppTheme.lightTheme.textTheme.titleMedium,
+        ),
+        content: Text(
+          'Unable to connect to services. Please check your internet connection and try again.',
+          style: AppTheme.lightTheme.textTheme.bodyMedium,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _initializeApp(); // Retry initialization
+            },
+            child: const Text('Retry'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _navigateToNextScreen(); // Continue with limited functionality
+            },
+            child: const Text('Continue'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Navigate to appropriate screen based on user status
+  void _navigateToNextScreen() {
+    if (!mounted) return;
+
+    // Add haptic feedback for smooth transition
+    HapticFeedback.lightImpact();
+
+    // Determine navigation path
+    final isFirstTime = true; // Mock first-time user check
+
+    if (isFirstTime) {
+      // Navigate to onboarding for new users
+      Navigator.pushReplacementNamed(context, '/main-dashboard');
+    } else {
+      // Navigate directly to dashboard for existing users
+      Navigator.pushReplacementNamed(context, '/main-dashboard');
+    }
+  }
+
+  /// Handle logo animation completion
+  void _onLogoAnimationComplete() {
+    // Logo animation completed - initialization should be in progress
+    if (_loadingProgress < 0.3) {
+      setState(() {
+        _statusText = 'Almost ready...';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: GradientBackgroundWidget(
+        child: Column(
+          children: [
+            Expanded(
+              flex: 3,
+              child: Center(
+                child: AnimatedLogoWidget(
+                  onAnimationComplete: _onLogoAnimationComplete,
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  LoadingIndicatorWidget(
+                    progress: _loadingProgress,
+                    statusText: _statusText,
+                  ),
+                  SizedBox(height: 4.h),
+                  _buildVersionInfo(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Build version information display
+  Widget _buildVersionInfo() {
+    return Opacity(
+      opacity: 0.6,
+      child: Text(
+        'Version 1.0.0 • Powered by AI',
+        style: AppTheme.lightTheme.textTheme.bodySmall?.copyWith(
+          color: AppTheme.lightTheme.colorScheme.surface,
+          fontSize: 9.sp,
+        ),
+      ),
+    );
+  }
+}

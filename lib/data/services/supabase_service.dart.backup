@@ -1,0 +1,114 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/config/supabase_config.dart';
+import '../models/transaction_model.dart';
+import '../models/user_model.dart';
+
+class SupabaseService {
+  final SupabaseClient _client = SupabaseConfig.client;
+
+  /// Fetch all transactions for a user
+  Future<List<TransactionModel>> getTransactions({
+    String? phoneNumber,
+    int limit = 50,
+  }) async {
+    try {
+      // Chain everything in one query - filters MUST come before order/limit
+      final response = phoneNumber != null
+          ? await _client
+              .from('transactions')
+              .select()
+              .eq('phone_number', phoneNumber)
+              .order('created_at', ascending: false)
+              .limit(limit)
+          : await _client
+              .from('transactions')
+              .select()
+              .order('created_at', ascending: false)
+              .limit(limit);
+
+      return (response as List)
+          .map((json) => TransactionModel.fromJson(json))
+          .toList();
+    } catch (e) {
+      print('❌ Supabase Error (getTransactions): $e');
+      return [];
+    }
+  }
+
+  /// Insert a new transaction
+  Future<TransactionModel?> createTransaction(
+      TransactionModel transaction) async {
+    try {
+      final response = await _client
+          .from('transactions')
+          .insert(transaction.toJson())
+          .select()
+          .single();
+
+      return TransactionModel.fromJson(response);
+    } catch (e) {
+      print('❌ Supabase Error (createTransaction): $e');
+      return null;
+    }
+  }
+
+  /// Update transaction status
+  Future<bool> updateTransactionStatus(String id, String status) async {
+    try {
+      await _client
+          .from('transactions')
+          .update({'status': status}).eq('id', id);
+      return true;
+    } catch (e) {
+      print('❌ Supabase Error (updateStatus): $e');
+      return false;
+    }
+  }
+
+  /// Get user by phone number
+  Future<UserModel?> getUserByPhone(String phoneNumber) async {
+    try {
+      final response = await _client
+          .from('users')
+          .select()
+          .eq('phone_number', phoneNumber)
+          .single();
+
+      return UserModel.fromJson(response);
+    } catch (e) {
+      print('❌ Supabase Error (getUserByPhone): $e');
+      return null;
+    }
+  }
+
+  /// Create or update user
+  Future<UserModel?> upsertUser(UserModel user) async {
+    try {
+      final response =
+          await _client.from('users').upsert(user.toJson()).select().single();
+
+      return UserModel.fromJson(response);
+    } catch (e) {
+      print('❌ Supabase Error (upsertUser): $e');
+      return null;
+    }
+  }
+
+  /// Listen to real-time transaction updates
+  RealtimeChannel subscribeToTransactions({
+    required void Function(TransactionModel) onInsert,
+  }) {
+    return _client
+        .channel('transactions')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'transactions',
+          callback: (payload) {
+            final transaction = TransactionModel.fromJson(payload.newRecord);
+            onInsert(transaction);
+          },
+        )
+        .subscribe();
+  }
+}
